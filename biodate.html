@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>biodate</title>
+  <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style type="text/css" media="all">
+body{
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  color: white;
+  background:
+  radial-gradient(circle at top left,#06b6 0%,transparent 30%),
+  radial-gradient(circle at bottom right,#06b6 0%,transparent 30%),
+  linear-gradient(135deg,#0f172a,#020617);
+  padding-top: 80px;
+}
+/* Navbar */
+.nav{
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 900px;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background: rgba(255,255,255,.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 20px;
+  box-shadow:
+  0 10px 30px rgba(0,0,0,.3);
+}
+.nav ul{
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+.nav a{
+  text-decoration: none;
+  color: #e2e8f0;
+  transition: .3s;
+}
+.nav a:hover{
+  color: #38bdf8;
+}
+/* Judul */
+h1{
+  text-align: center;
+  font-size: 3rem;
+  background: linear-gradient(
+  90deg,
+  #38bdf8,
+  #8b5cf6,
+  #ec4899
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 40px;
+  margin-top: 40px;
+}
+/* Search */
+.search-box{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+.search-box i{
+  font-size: 28px;
+  color: #38bdf8;
+}
+.search-box input{
+  width: 80%;
+  max-width: 500px;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 18px;
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(20px);
+  color: white;
+  font-size: 16px;
+  transition: .3s;
+}
+.search-box input:focus{
+  outline: none;
+  box-shadow:
+  0 0 0 3px rgba(56,189,248,.3),
+  0 0 30px rgba(56,189,248,.3);
+}
+/* Card */
+.card1{
+  display: block;
+  margin: 50px auto;
+  width: 90%;
+  background: rgba(255,255,255,.06);
+  max-width: 350px;
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 30px;
+  padding: 30px;
+  text-align: center;
+  box-shadow:
+  0 20px 50px rgba(0,0,0,.4);
+  animation: muncul .5s ease;
+}
+.card1:hover{
+  transform: translateY(-8px);
+  transition: .3s;
+}
+@keyframes muncul{
+  from{
+    opacity:0;
+    transform:translateY(30px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+/* Foto */
+#foto{
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #38bdf8;
+  box-shadow:
+  0 0 40px rgba(56,189,248,.5);
+}
+/* Nama */
+#nama{
+  overflow-wrap: break-word;
+  margin-top: 20px;
+  font-size: 28px;
+  background: linear-gradient(
+  90deg,
+  #38bdf8,
+  #8b5cf6
+  );
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  
+}
+/* Biodata */
+.bio{
+  margin-top: 12px;
+  padding: 12px;
+  background: rgba(255,255,255,.05);
+  border-radius: 12px;
+  text-align: left;
+  color: #cbd5e1;
+}
+.section-title{
+  margin-top: 25px;
+  color: #38bdf8;
+  text-align: left;
+}
+/* Sosmed */
+.sosmed{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sosmed a{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px;
+  text-decoration: none;
+  color: #e2e8f0;
+  transition: .3s;
+}
+.sosmed a:hover{
+  transform: translateX(5px);
+  background: rgba(56,189,248,.15);
+  border-color: rgba(56,189,248,.3);
+  box-shadow:
+  0 0 20px rgba(56,189,248,.2);
+}
+.sosmed i{
+  font-size: 20px;
+  color: #38bdf8;
+}
+#txtArea{
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 10px;
+  padding: 15px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 15px;
+  background: rgba(255,255,255,.05);
+  color: #cbd5e1;
+  resize: none;
+  outline: none;
+  font-family: inherit;
+}
+/*let */
+@media (max-width: 768px){
+  body{
+    padding-top: 110px;
+  }
+  h1{
+    font-size: 2.2rem;
+    margin-bottom: 25px;
+  }
+  .nav{
+    width: 95%;
+    padding: 12px;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nav ul{
+    padding: 0;
+    margin: 0;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .search-box{
+    padding: 0 15px;
+  }
+  .search-box input{
+    width: 100%;
+  }
+  .card1{
+    width: 80%;
+    max-width: 350px;
+    padding: 25px;
+  }
+  #foto{
+    width: 150px;
+    height: 150px;
+  }
+  #nama{
+    font-size: 24px;
+  }
+}
+/* Mobile */
+@media (max-width: 480px){
+  body{
+    padding-top: 130px;
+  }
+  h1{
+    font-size: 1.8rem;
+    margin-top: 20px;
+  }
+  .nav{
+    border-radius: 15px;
+  }
+  .nav h3{
+    margin: 0;
+    font-size: 16px;
+  }
+  .nav ul{
+  flex-wrap:wrap;
+  justify-content:center;
+}
+  .nav a{
+    font-size: 14px;
+  }
+  .search-box{
+    gap: 10px;
+    padding: 0 10px;
+  }
+  .search-box i{
+    font-size: 20px;
+  }
+  .search-box input{
+    padding: 12px 15px;
+    font-size: 14px;
+  }
+  .card1{
+    width: calc(100% - 30px);
+    padding: 20px;
+    margin: 30px auto;
+    border-radius: 20px;
+  }
+  #foto{
+    width: 120px;
+    height: 120px;
+  }
+  #nama{
+    font-size: 20px;
+  }
+  .bio{
+    font-size: 14px;
+  }
+  .section-title{
+    font-size: 16px;
+  }
+  .sosmed a{
+    padding: 10px;
+    font-size: 14px;
+  }
+  #txtArea{
+    min-height: 140px;
+    font-size: 14px;
+  }
+}
+*{
+  box-sizing:border-box;
+}
+.search-box input{
+  flex:1;
+}
+input,
+textarea{
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  background: rgba(255,255,255,.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 12px;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+input:focus,
+textarea:focus{
+  border-color: #38bdf8;
+  box-shadow:
+  0 0 15px rgba(56,189,248,.4);
+}
+button{
+  background:
+  linear-gradient(
+    90deg,
+    #38bdf8,
+    #8b5cf6
+  );
+  color:white;
+  border:none;
+  padding:12px 30px;
+  border-radius:12px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{
+  transform:translateY(-3px);
+  box-shadow:
+  0 0 25px rgba(56,189,248,.5);
+}
+.search-card{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:20px;
+  background:rgba(255,255,255,.06);
+  backdrop-filter:blur(25px);
+  border-radius:20px;
+}
+.card1.active{
+  display: block;
+}
+.hidden{
+  display: none !important;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>@ CARD BIODATE</h1>
+    <nav class="nav">
+       <ul>
+         <li class="li"><a href="#">Home</a></li>
+         <li class="li"><a href="#">Contact</a></li>
+         <li class="li"><a href="#">About</a></li>
+       </ul>
+  </nav>
+  </header>
+  <main>
+   <div class="card1 search-card">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input 
+    type="search"
+    id="namo"
+    placeholder="Cari nama..."
+    class="inp">
+   </div>
+    <div class="card1 hidden" id="biodata">
+    <img id="foto" src="img" alt="Foto Profil">
+    <h2 id="nama"></h2>
+    <h3 class="section-title">Biodate:</h3>
+    <p class="bio" id="umur"></p>
+    <p class="bio" id="hobi"></p>
+    <h3 class="section-title">Sosmed:</h3>
+     <div class="sosmed">
+  <a id="ig"href="#">
+    <i class="fab fa-instagram"></i>
+    Instagram
+  </a>
+  <a id="fb"href="#">
+    <i class="fab fa-facebook"></i>
+    Facebook
+  </a>
+  <a id="tt" href="#">
+    <i class="fab fa-tiktok"></i>
+    TikTok
+  </a>
+   </div>
+   <h3 class="section-title">About Me:</h3>
+   <textarea
+   id="txtArea"
+   readonly>
+   </textarea>
+   </div>
+<div class="card1 form-card active">
+  <h2>Daftar Biodata</h2>
+  <input id="username" placeholder="Username"><br><br>
+  <input id="namaLengkap" placeholder="Nama Lengkap"><br><br>
+  <input id="umurDaftar" placeholder="Umur"><br><br>
+  <input id="hobiDaftar" placeholder="Hobi"><br><br>
+  <input id="fotoFile" type="file" accept="image/*"><br><br>
+  <input id="igDaftar" placeholder="Link Instagram"><br><br>
+  <input id="fbDaftar" placeholder="Link Facebook"><br><br>
+  <input id="ttDaftar" placeholder="Link TikTok"><br><br>
+  <textarea
+    id="aboutDaftar"
+    placeholder="About Me">
+  </textarea>
+  <br><br>
+  <button onclick="daftar()">
+    Daftar
+  </button>
+  <button onclick="editBiodata()">
+  Edit Biodata
+  </button>
+</div>
+   </main>
+   <script type="module" charset="utf-8">
+   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, set, get, child, update } 
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyAncAM29ohPZU1uC--63xoUn3OPsk8NlzE",
+  authDomain: "card-biodate.firebaseapp.com",
+  databaseURL: "https://card-biodate-default-rtdb.firebaseio.com",
+  projectId: "card-biodate",
+  storageBucket: "card-biodate.firebasestorage.app",
+  messagingSenderId: "793568134706",
+  appId: "1:793568134706:web:0d73e0b95bc0c6d542de2b",
+  measurementId: "G-KZNXR9WFVF"
+};
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+let fotoBase64 = "img/images.jpg";
+const inputSearch = document.getElementById("namo");
+const card = document.getElementById("biodata");
+const namaEl = document.getElementById("nama");
+const umurEl = document.getElementById("umur");
+const hobiEl = document.getElementById("hobi");
+const fotoEl = document.getElementById("foto");
+const instagramEl = document.getElementById("ig");
+const facebookEl = document.getElementById("fb");
+const tiktokEl = document.getElementById("tt");
+const txtAreaEl = document.getElementById("txtArea");
+const fotoFile =
+document.getElementById("fotoFile");
+fotoFile.addEventListener("change", function(){
+  const file = this.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    fotoBase64 = e.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+const defaultMembers = {
+  izra: {
+    nama: "Izra Mulya Putra guzman",
+    umur: "18 Tahun",
+    hobi: "Ngoding dan eksplorasi web",
+    foto: "img/images.jpg",
+    instagram: "#",
+    facebook: "#",
+    tiktok: "#",
+    about: "Frontend enthusiast | Leraning JavaScript DOM"
+  }
+};
+function renderMember(member) {
+  if (!member) return;
+  card.classList.remove("hidden");
+  namaEl.textContent = member.nama || "-";
+  umurEl.textContent = member.umur || "-";
+  hobiEl.textContent = member.hobi || "-";
+  fotoEl.src = member.foto || "img/images.jpg";
+  instagramEl.href = member.instagram || "#";
+  facebookEl.href = member.facebook || "#";
+  tiktokEl.href = member.tiktok || "#";
+  txtAreaEl.value = member.about || "";
+}
+function hideCard() {
+  card.classList.add("hidden");
+}
+function cariNama() {
+  const keyword = inputSearch.value.toLowerCase();
+  get(child(ref(db), "members")).then(snapshot => {
+    if (snapshot.exists()) {
+      const data = snapshot.val();
+      const found = Object.values(data).find(m =>
+        m.nama.toLowerCase().includes(keyword)
+      );
+      if (found) {
+        renderMember(found);
+      } else {
+        hideCard();
+      }
+    }
+  });
+}
+function daftar() {
+  const username = document.getElementById("username").value.trim().toLowerCase();
+  if (!username) {
+    alert("Username wajib diisi");
+    return;
+  }
+  const data = {
+    nama: document.getElementById("namaLengkap").value,
+    umur: document.getElementById("umurDaftar").value,
+    hobi: document.getElementById("hobiDaftar").value,
+    instagram: document.getElementById("igDaftar").value,
+    facebook: document.getElementById("fbDaftar").value,
+    tiktok: document.getElementById("ttDaftar").value,
+    about: document.getElementById("aboutDaftar").value,
+    foto: fotoBase64
+  };
+  set(ref(db, "members/" + username), data)
+    .then(() => {
+      alert("Biodata berhasil disimpan ke Firebase!");
+      renderMember(data);
+      resetForm();
+    });
+}
+function editBiodata() {
+  const username =
+    document.getElementById("username")
+    .value
+    .trim()
+    .toLowerCase();
+  if (!username) {
+    alert("Masukkan username yang ingin diedit");
+    return;
+  }
+  const dataBaru = {
+    nama: document.getElementById("namaLengkap").value,
+    umur: document.getElementById("umurDaftar").value,
+    hobi: document.getElementById("hobiDaftar").value,
+    instagram: document.getElementById("igDaftar").value,
+    facebook: document.getElementById("fbDaftar").value,
+    tiktok: document.getElementById("ttDaftar").value,
+    about: document.getElementById("aboutDaftar").value,
+    foto: fotoBase64,
+  };
+  update(ref(db, "members/" + username), dataBaru)
+    .then(() => {
+      alert("Biodata berhasil diupdate!");
+    })
+    .catch(error => {
+      console.error(error);
+      alert(error.message);
+    });
+    renderMember(dataBaru);
+    resetForm();
+}
+window.editBiodata = editBiodata;
+window.daftar = daftar;
+function resetForm() {
+  document.getElementById("username").value = "";
+  document.getElementById("namaLengkap").value = "";
+  document.getElementById("umurDaftar").value = "";
+  document.getElementById("hobiDaftar").value = "";
+  document.getElementById("igDaftar").value = "";
+  document.getElementById("fbDaftar").value = "";
+  document.getElementById("ttDaftar").value = "";
+  document.getElementById("aboutDaftar").value = "";
+  document.getElementById("fotoFile").value = "";
+  fotoBase64 = "img/images.jpg";
+}
+inputSearch.addEventListener("input", cariNama);
+   </script>
+</body>
+</html>
